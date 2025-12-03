@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="text-center mb-4">
+                    <h1 class="h3 mb-3 font-weight-normal" style="font-family: 'Georgia', serif;">Rejoindre la Galerie</h1>
+                    <div style="width: 50px; height: 2px; background-color: #c0a375; margin: 0 auto;"></div>
+                    <p class="text-muted mt-3">Créez votre compte pour commenter les œuvres.</p>
+                </div>
+
+                <div class="card shadow-sm border-0 p-4">
+                    {{ form_start(registrationForm) }}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(registrationForm.firstname) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(registrationForm.lastname) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_row(registrationForm.email) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_row(registrationForm.plainPassword) }}
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                        {{ form_label(registrationForm.agreeTerms, null, {'label_attr': {'class': 'form-check-label small text-muted'}}) }}
+                        {{ form_errors(registrationForm.agreeTerms) }}
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-dark rounded-0 py-2 text-uppercase" style="letter-spacing: 1px;">
+                            S'inscrire
+                        </button>
+                    </div>
+                    {{ form_end(registrationForm) }}
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Déjà membre ? <a href="{{ path('app_login') }}" class="text-decoration-none text-warning">Connectez-vous</a></small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

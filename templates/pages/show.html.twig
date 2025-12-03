@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ painting.title }}{% endblock %}
+
+{% block body %}
+    <div class="container mt-5 mb-5">
+
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-7 mb-4 mb-lg-0 text-center">
+                {% if painting.image starts with 'http' %}
+                    <img src="{{ painting.image }}" class="img-fluid painting-frame" alt="{{ painting.title }}">
+                {% else %}
+                    <img src="{{ vich_uploader_asset(painting, 'imageFile') }}" class="img-fluid painting-frame" alt="{{ painting.title }}">
+                {% endif %}
+            </div>
+
+            <div class="col-lg-5 ps-lg-5">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <a href="{{ path('app_gallery') }}" class="text-decoration-none text-muted small">&larr; Retour à la collection</a>
+                </nav>
+
+                <h1 class="display-5 mb-2">{{ painting.title }}</h1>
+                <p class="text-warning text-uppercase fw-bold letter-spacing-2">{{ painting.category.name }}</p>
+
+                <div class="py-4 border-top border-bottom my-4">
+                    <p class="lead" style="font-size: 1.1rem; line-height: 1.8;">{{ painting.description }}</p>
+                </div>
+
+                <div class="row text-muted small mb-4">
+                    <div class="col-6">
+                        <strong>Technique :</strong><br> {{ painting.technique.name }}
+                    </div>
+                    <div class="col-6">
+                        <strong>Dimensions :</strong><br> {{ painting.height }} x {{ painting.width }} cm
+                    </div>
+                    <div class="col-12 mt-3">
+                        <strong>Date de création :</strong> {{ painting.created|date('d F Y') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% set published_comments = painting.comments|filter(comment => comment.isPublished) %}
+        <div class="row mt-5 pt-5 border-top">
+            <div class="col-lg-8 mx-auto">
+                <h3 class="text-center mb-5" style="font-family: 'Georgia', serif;">Commentaires ({{ published_comments|length }})</h3>
+
+
+                <div class="mb-5">
+                    {% for comment in painting.comments %}
+                        {% if comment.isPublished %}
+                            <div class="mb-4 pb-4 border-bottom">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="mb-0 fw-bold" style="font-size: 1.1rem;">
+                                        {% if comment.user %}
+                                            {{ comment.user.firstname }} {{ comment.user.lastname }}
+                                        {% else %}
+                                            Anonyme
+                                        {% endif %}</h5>
+                                    <div class="text-warning small">
+                                        {% for i in 1..5 %}
+                                            {% if i <= comment.rating %}
+                                                <i class="fas fa-star"></i>
+                                            {% else %}
+                                                <i class="far fa-star text-muted"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <p class="text-muted mb-2 fst-italic">"{{ comment.content }}"</p>
+                                <small class="text-muted" style="font-size: 0.75rem;">Publié le {{ comment.createdAt|date('d/m/Y') }}</small>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-4 bg-light rounded mb-4">
+                            <p class="text-muted mb-0">Aucun avis pour le moment. Soyez le premier à partager votre impression !</p>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if app.user %}
+                <div class="card shadow-sm border-0 bg-light">
+                    <div class="card-body p-4 p-md-5">
+                        <h4 class="mb-4 text-center" style="font-family: 'Georgia', serif;">Laisser un avis</h4>
+
+                        {{ form_start(commentForm) }}
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                {{ form_label(commentForm.rating) }}
+                                {{ form_widget(commentForm.rating, {'attr': {'class': 'form-control', 'min': 1, 'max': 5}}) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_label(commentForm.content) }}
+                            {{ form_widget(commentForm.content, {'attr': {'class': 'form-control', 'rows': 4, 'placeholder': 'Qu\'avez-vous pensé de cette œuvre ?'}}) }}
+                        </div>
+
+                        <div class="text-center">
+
+                            <button type="submit" class="btn btn-art px-5 py-2">Envoyer</button>
+                        </div>
+                        {{ form_end(commentForm) }}
+                    </div>
+                </div>
+                {% else %}
+                    <div class="text-center py-5 bg-light rounded">
+                        <p class="lead mb-3">Vous devez être connecté pour laisser un commentaire.</p>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-dark px-4">Se connecter</a>
+                        <a href="{{ path('app_register') }}" class="btn btn-link text-muted">S'inscrire</a>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau tableau{% endblock %}
+
+{% block body %}
+    <style>
+        .image-container {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+        .vich-image a { display: none; }
+    </style>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow border-0">
+                    <div class="card-header card-header-art py-3">
+                        <h1 class="h4 mb-0"><i class="fas fa-plus-circle me-2"></i> Ajout d'une nouvelle œuvre</h1>
+                    </div>
+
+                    <div class="card-body p-5">
+                        {{ form_start(form) }}
+
+                        <h4 class="text-art">L'Œuvre</h4>
+                        <div class="mb-4">
+                            {{ form_label(form.title) }}
+                            {{ form_widget(form.title, {'attr': {'class': 'form-control form-control-lg', 'placeholder': 'Titre du tableau'}}) }}
+                            {{ form_errors(form.title) }}
+                        </div>
+                        <div class="mb-4">
+                            {{ form_label(form.description) }}
+                            {{ form_widget(form.description, {'attr': {'rows': 6, 'class': 'form-control', 'placeholder': 'Description et histoire de l\'œuvre...'}}) }}
+                            {{ form_errors(form.description) }}
+                        </div>
+
+                        <h4 class="text-art mt-5">Technique & Dimensions</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.technique) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.category) }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form_label(form.height) }}
+                                <div class="input-group">
+                                    {{ form_widget(form.height) }}
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_label(form.width) }}
+                                <div class="input-group">
+                                    {{ form_widget(form.width) }}
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-art mt-5">Visuel</h4>
+                        <div class="image-container">
+                            <div class="w-75 mx-auto">
+                                {{ form_label(form.imageFile, 'Fichier image (JPG, PNG, WEBP) :', {'label_attr': {'class': 'fw-bold mb-2'}}) }}
+                                {{ form_widget(form.imageFile) }}
+                                <small class="text-muted d-block mt-1">L'image sera automatiquement redimensionnée pour la galerie.</small>
+                            </div>
+                        </div>
+
+                        <h4 class="text-art mt-5">Publication</h4>
+                        <div class="row align-items-end bg-light p-4 rounded border">
+                            <div class="col-md-6">
+                                {{ form_row(form.created) }}
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <div class="form-check form-switch d-inline-block text-start p-2 border rounded bg-white shadow-sm">
+                                    {{ form_widget(form.published, {'attr': {'class': 'form-check-input ms-0 me-2', 'style': 'cursor: pointer; width: 3em; height: 1.5em;'}}) }}
+                                    {{ form_label(form.published, null, {'label_attr': {'class': 'form-check-label fw-bold fs-5', 'style': 'cursor: pointer;'}}) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-5 pt-3 border-top">
+                            <a href="{{ path('admin_painting_index') }}" class="btn btn-outline-secondary px-4">
+                                Annuler
+                            </a>
+                            <button type="submit" class="btn btn-art-save btn-lg px-5 shadow">
+                                Ajouter l'œuvre
+                            </button>
+                        </div>
+
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

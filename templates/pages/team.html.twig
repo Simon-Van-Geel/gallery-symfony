@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notre Équipe{% endblock %}
+
+{% block body %}
+    <div class="container mt-5 mb-5">
+
+        <div class="text-center mb-5">
+            <h1 class="display-4 mb-3" style="font-family: 'Georgia', serif;">Les Experts</h1>
+            <div style="width: 60px; height: 3px; background-color: #c0a375; margin: 0 auto;"></div>
+            <p class="text-muted mt-3 col-md-8 mx-auto">
+                Derrière chaque exposition se cache une équipe passionnée. Rencontrez ceux qui font vivre la galerie au quotidien.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-4 col-sm-6">
+                <div class="card border-0 h-100 text-center hover-effect">
+                    <div class="card-body p-4">
+                        <img src="https://i.pravatar.cc/150?img=68" class="rounded-circle mb-3 shadow-sm" width="120" height="120" alt="Directeur">
+                        <h4 class="mb-1" style="font-family: 'Georgia', serif;">Jean Delacroix</h4>
+                        <p class="text-warning text-uppercase small fw-bold mb-3">Fondateur & Directeur</p>
+                        <p class="text-muted small">
+                            Collectionneur passionné depuis 20 ans, Jean a ouvert la galerie pour partager ses coups de cœur et soutenir la création contemporaine.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="card border-0 h-100 text-center hover-effect">
+                    <div class="card-body p-4">
+                        <img src="https://i.pravatar.cc/150?img=44" class="rounded-circle mb-3 shadow-sm" width="120" height="120" alt="Curatrice">
+                        <h4 class="mb-1" style="font-family: 'Georgia', serif;">Sophie Marceau</h4>
+                        <p class="text-warning text-uppercase small fw-bold mb-3">Curatrice en Chef</p>
+                        <p class="text-muted small">
+                            Historienne de l'art diplômée, Sophie sélectionne avec rigueur les artistes et orchestre la scénographie de chaque exposition.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="card border-0 h-100 text-center hover-effect">
+                    <div class="card-body p-4">
+                        <img src="https://i.pravatar.cc/150?img=13" class="rounded-circle mb-3 shadow-sm" width="120" height="120" alt="Médiateur">
+                        <h4 class="mb-1" style="font-family: 'Georgia', serif;">Lucas Bernard</h4>
+                        <p class="text-warning text-uppercase small fw-bold mb-3">Médiation Culturelle</p>
+                        <p class="text-muted small">
+                            Lucas est votre guide. Il a le don de rendre l'art accessible à tous et anime les ateliers pédagogiques.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+         <div class="text-center mt-5 pt-4">
+            <p class="text-muted">Vous souhaitez rejoindre l'aventure ?</p>
+            <a href="{{ path('app_contact') }}" class="btn btn-outline-dark rounded-0 px-4">Contactez-nous</a>
+        </div>
+    </div>
+
+    <style>
+        .hover-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: transparent;
+        }
+        .hover-effect:hover {
+            transform: translateY(-5px);
+            background-color: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+    </style>
+{% endblock %}

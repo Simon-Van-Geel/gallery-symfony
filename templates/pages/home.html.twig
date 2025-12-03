@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Art Gallery{% endblock %}
+
+{% block body %}
+
+
+    {% if paintings|length > 0 %}
+        <div class="container-fluid p-0 mb-5">
+            <div id="artCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    {% for painting in paintings %}
+                        <button type="button" data-bs-target="#artCarousel" data-bs-slide-to="{{ loop.index0 }}" class="{{ loop.first ? 'active' : '' }}"></button>
+                    {% endfor %}
+                </div>
+
+                <div class="carousel-inner">
+                    {% for painting in paintings %}
+                        <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+                            <div class="slider-image-wrapper">
+                                {% if painting.image starts with 'http' %}
+                                    <img src="{{ painting.image }}" class="d-block w-100" alt="{{ painting.title }}">
+                                {% else %}
+                                    <img src="{{ vich_uploader_asset(painting, 'imageFile') }}" class="d-block w-100" alt="{{ painting.title }}">
+                                {% endif %}
+
+                                <div class="carousel-overlay"></div>
+                            </div>
+
+                            <div class="carousel-caption d-none d-md-block text-start">
+                                <span class="badge bg-warning text-dark mb-2 text-uppercase ls-2">{{ painting.category.name }}</span>
+                                <h2 class="display-4 fw-bold" style="font-family: 'Georgia', serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">{{ painting.title }}</h2>
+                                <p class="lead text-light">{{ painting.description|striptags|slice(0, 100) }}...</p>
+                                <a href="{{ path('app_painting_show', {id: painting.id}) }}" class="btn btn-outline-light btn-lg mt-2 rounded-0 px-4">Voir l'œuvre</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#artCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#artCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="container mt-5">
+        <div class="text-center py-5">
+            <h1 class="mb-3" style="font-family: 'Georgia', serif;">L'Art à portée de vue</h1>
+            <div style="width: 60px; height: 3px; background-color: #c0a375; margin: 0 auto 20px;"></div>
+            <p class="lead text-muted">Découvrez une collection unique d'œuvres classiques et contemporaines.</p>
+        </div>
+    </div>
+
+    <style>
+        .slider-image-wrapper {
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-image-wrapper img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+        }
+
+        .carousel-caption {
+            bottom: 80px;
+            left: 10%;
+            right: 10%;
+        }
+
+        .ls-2 { letter-spacing: 2px; }
+    </style>
+
+{% endblock %}

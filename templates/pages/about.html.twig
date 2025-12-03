@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos de la Galerie{% endblock %}
+
+{% block body %}
+    <div class="container mt-5 mb-5">
+
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6 pe-lg-5">
+                <h6 class="text-uppercase text-warning fw-bold letter-spacing-2 mb-3">Notre Histoire</h6>
+                <h1 class="display-4 mb-4" style="font-family: 'Georgia', serif;">L'Art comme point de rencontre.</h1>
+                <p class="lead text-muted mb-4">Fondée en 2015 au cœur de la ville, notre galerie est née d'une passion commune : rendre l'art accessible sans en sacrifier l'exigence.</p>
+                <p>
+                    Nous croyons fermement que chaque œuvre a une histoire à raconter. Notre mission est de créer un dialogue entre les artistes émergents et les grands noms de l'art contemporain et classique.
+                    Que vous soyez un collectionneur averti ou un simple curieux, notre espace est conçu comme un lieu de respiration et de découverte.
+                </p>
+                <p class="mt-4 fst-italic">"L'art ne reproduit pas le visible, il rend visible." — Paul Klee</p>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1577720580479-7d839d829c73?q=80&w=1000&auto=format&fit=crop"
+                         class="img-fluid shadow-lg"
+                         alt="Intérieur de la galerie"
+                         style="border: 10px solid #fff;">
+                    <div class="position-absolute bottom-0 start-0 bg-white p-3 m-4 shadow-sm d-none d-md-block">
+                        <span class="d-block fw-bold text-dark">Espace Principal</span>
+                        <span class="small text-muted">Ouvert du mardi au samedi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row bg-light py-5 rounded mt-5 text-center g-4">
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 fw-bold text-dark mb-0">10</h2>
+                <p class="text-uppercase small text-muted letter-spacing-1 mt-2">Années d'existence</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 fw-bold text-dark mb-0">350+</h2>
+                <p class="text-uppercase small text-muted letter-spacing-1 mt-2">Œuvres exposées</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 fw-bold text-dark mb-0">45</h2>
+                <p class="text-uppercase small text-muted letter-spacing-1 mt-2">Artistes représentés</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 fw-bold text-dark mb-0">12</h2>
+                <p class="text-uppercase small text-muted letter-spacing-1 mt-2">Vernissages / an</p>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
